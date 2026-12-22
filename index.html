@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Threads 互動網站與遊戲收集站</title>
+  <!-- 外部樣式表 -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-badge">策展索引</div>
+      <h1 class="site-title">Threads 互動網站與遊戲收集站</h1>
+      <p class="site-subtitle">
+        精選 Threads 上值得試玩的互動遊戲、實用工具圖鑑與趣味測驗，連去原出處，非搬運站。
+      </p>
+      <p class="site-disclaimer">
+        ※ 本站僅作索引與導流用途，所有收錄作品之版權均歸原作者所有。
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 控制區：搜尋與 4 大類主篩選 -->
+    <section class="controls" aria-label="篩選與搜尋">
+      <div class="search-wrap">
+        <label for="searchInput" class="sr-only">搜尋作品</label>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="搜尋名稱、作者、關鍵字（例如：軌島、推理）..."
+          autocomplete="off"
+        />
+      </div>
+
+      <nav class="filter-bar" aria-label="作品大類篩選">
+        <button class="filter-btn is-active" type="button" data-category="all">
+          全部
+        </button>
+        <button class="filter-btn" type="button" data-category="game">
+          互動遊戲
+        </button>
+        <button class="filter-btn" type="button" data-category="tool">
+          工具／圖鑑
+        </button>
+        <button class="filter-btn" type="button" data-category="other">
+          測驗／其他
+        </button>
+      </nav>
+    </section>
+
+    <!-- 統計與結果提示 -->
+    <div class="result-meta" id="resultMeta" aria-live="polite">
+      顯示 4 個項目（骨架示範）
+    </div>
+
+    <!-- 卡片網格 -->
+    <section class="card-grid" id="cardGrid" aria-label="收錄列表">
+      <!-- 示範卡片 1：互動遊戲（帶細類型小徽章、無圖片藍調預設徽章） -->
+      <article class="item-card" data-category="game">
+        <div class="card-cover card-cover--default" aria-hidden="true">
+          <span class="cover-emblem">遊</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag tag--category">互動遊戲</span>
+            <span class="tag tag--sub">推理／解謎</span>
+          </div>
+          <h2 class="card-title">範例互動推理小遊戲</h2>
+          <p class="card-desc">
+            透過線索翻查與對話選項找出真相的短篇網頁推理作品，適合手機單手遊玩。
+          </p>
+          <div class="card-footer">
+            <span class="card-author">作者：@example_dev</span>
+            <a class="card-link" href="#" target="_blank" rel="noopener noreferrer">
+              前往原出處 →
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 示範卡片 2：軌島（標示 工具／圖鑑 與非遊戲提示） -->
+      <article class="item-card" data-category="tool">
+        <div class="card-cover card-cover--default" aria-hidden="true">
+          <span class="cover-emblem">軌</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag tag--category">工具／圖鑑</span>
+            <span class="tag tag--note">非遊戲</span>
+          </div>
+          <h2 class="card-title">軌島</h2>
+          <p class="card-desc">
+            互動式鐵道與路線探索工具／圖鑑網站，方便在瀏覽器直接查閱與整理相關資訊。
+          </p>
+          <div class="card-footer">
+            <span class="card-author">作者：原創團隊</span>
+            <a class="card-link" href="#" target="_blank" rel="noopener noreferrer">
+              前往原出處 →
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 示範卡片 3：互動遊戲（另一細類型） -->
+      <article class="item-card" data-category="game">
+        <div class="card-cover card-cover--default" aria-hidden="true">
+          <span class="cover-emblem">劇</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag tag--category">互動遊戲</span>
+            <span class="tag tag--sub">選擇／劇情</span>
+          </div>
+          <h2 class="card-title">末日選擇題（示範）</h2>
+          <p class="card-desc">
+            每個決定都會影響生存路線與結局的文字互動遊戲，單局約 3 至 5 分鐘。
+          </p>
+          <div class="card-footer">
+            <span class="card-author">作者：@story_lab</span>
+            <a class="card-link" href="#" target="_blank" rel="noopener noreferrer">
+              前往原出處 →
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 示範卡片 4：測驗／其他（自家實驗或測驗） -->
+      <article class="item-card" data-category="other">
+        <div class="card-cover card-cover--default" aria-hidden="true">
+          <span class="cover-emblem">測</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag tag--category">測驗／其他</span>
+            <span class="tag tag--sub">知識／圖鑑</span>
+          </div>
+          <h2 class="card-title">日常冷知識快問快答（示範）</h2>
+          <p class="card-desc">
+            輕鬆有趣的網頁互動小測驗，點擊即答並即時顯示結果說明。
+          </p>
+          <div class="card-footer">
+            <span class="card-author">作者：@quiz_maker</span>
+            <a class="card-link" href="#" target="_blank" rel="noopener noreferrer">
+              前往原出處 →
+            </a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 無搜尋結果時的提示容器（預設隱藏，之後由 JS 控制） -->
+    <div class="empty-state" id="emptyState" hidden>
+      <p>找不到符合條件的項目，試試其他關鍵字或切換分類。</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Threads 互動網站與遊戲收集站 · 純前端靜態策展索引</p>
+      <p>所有連結均導向原作者發佈或託管頁面，如需更新或移除收錄，請聯絡站長。</p>
+    </div>
+  </footer>
+
+  <!-- 外部資料檔（之後用來存放完整收錄陣列） -->
+  <script src="games-data.js" defer></script>
+</body>
+</html>
